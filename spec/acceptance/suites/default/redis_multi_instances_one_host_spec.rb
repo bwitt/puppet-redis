@@ -3,10 +3,6 @@
 require 'spec_helper_acceptance'
 
 describe 'redis::instance example' do
-  # TODO: SELinux
-  # semanage port --add --type redis_port_t --proto tcp 6380-6382
-  # Label /run/redis-server-\d+(/.+)? as redis_var_run_t
-
   instances = [6379, 6380, 6381, 6382]
 
   redis = case fact('os.family')
@@ -31,6 +27,10 @@ describe 'redis::instance example' do
                else
                  redis
                end
+
+  before(:all) do
+    allow_redis_on_selinux([6380, 6381, 6382])
+  end
 
   include_examples 'an idempotent resource' do
     let(:manifest) do

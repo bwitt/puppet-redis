@@ -10,6 +10,10 @@ describe 'redis with deferred password' do
             'redis'
           end
 
+  before(:all) do
+    allow_redis_on_selinux([10_001])
+  end
+
   include_examples 'an idempotent resource' do
     let(:manifest) do
       <<-PUPPET
